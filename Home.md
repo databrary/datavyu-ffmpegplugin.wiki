@@ -73,6 +73,18 @@ The native code interfaces to the c API from ffmpeg using JNI.
 1. Right click on the `MediaPlayer` solution and hit build. The build should be a success and create new DLL's in your 
     root directory of the Datavyu ffmpegplugin project.
 
+### Code formatting
+We follow google's style guide. You can use the following command line to format the code
+```
+    clang-format -style=Google -i *.cc *.h
+```
+from the path that the files are.
+ On windows you can install the clang compiler from here
+https://llvm.org/builds/
+or the extension for Visual Studio from here
+https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.ClangFormat
+If you plan to use the extension use CTRL + R & D to all code in one file.
+
 ### Testing Native Code
 To test the native code we use Google's C++ test framework [link](https://github.com/google/googletest).
 
@@ -88,15 +100,18 @@ through separate threads.
     
 ## Deployment
 To build process we use maven. Dependencies are described in a pom file. The package is build with
-
+```
     mvn package
+```
     
 and deployed with 
-
+```shell
     mvn deploy
+```
     
 Emergency deployment (not recommended): If tests are broken you can exclude them from the deployment
 through the command
-
+```shell
     mvn deploy
+```
 
