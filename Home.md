@@ -101,17 +101,16 @@ through separate threads.
 ## Deployment
 To build process we use maven. Dependencies are described in a pom file. The package is build with
 ```
-    mvn package
+    mvn -Pwin64-release clean package
 ```
     
 and deployed with 
-```shell
-    mvn deploy
+```
+    mvn -U -Pwin64-release clean deploy
 ```
     
-Emergency deployment (not recommended): If tests are broken you can exclude them from the deployment
-through the command
-```shell
-    mvn deploy
+Emergency deployment **(not recommended):** If tests are broken you can exclude them from the deployment, through the command. **Note that these will not exluds native side tests**
+```
+    mvn -U -Pwin64-release Dmaven.test.skip=true clean deploy
 ```
 
