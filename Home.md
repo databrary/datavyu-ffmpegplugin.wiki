@@ -114,3 +114,13 @@ Emergency deployment **(not recommended):** If tests are broken you can exclude 
     mvn -U -Pwin64-release Dmaven.test.skip=true clean deploy
 ```
 
+##Debugging
+To compile a debug version you need to switch the compile into debug mode like this
+```
+   mvn -Pwin64-debug -Ddebug=true deploy
+```
+
+and as before if you need to skip tests you can use
+```
+   mvn -Pwin64-debug -Ddebug=true -Dmaven.test.skip=true deploy
+```
