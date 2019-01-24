@@ -74,29 +74,42 @@ The native code interfaces to the c API from ffmpeg using JNI.
     root directory of the Datavyu ffmpegplugin project.
 
 ### Code formatting
+
+#### C++ Code
 We follow google's style guide. You can use the following command line to format the code
 ```
     clang-format -style=Google -i *.cc *.h
 ```
 from the path that the files are.
- On windows you can install the clang compiler from here
-https://llvm.org/builds/
-or the extension for Visual Studio from here
-https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.ClangFormat
+ On windows you can install the clang compiler from [here](https://llvm.org/builds/)
+or the extension for Visual Studio from [here](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.ClangFormat)
 If you plan to use the extension use CTRL + R & D to all code in one file.
+
+#### Java Code
+We use google's style code for the Java Code as well. You can install follow the instructions for from the [google java format](https://github.com/google/google-java-format) Github Repo 
 
 ### Testing Native Code
 To test the native code we use Google's C++ test framework [link](https://github.com/google/googletest).
 
-All Unit tests are located in the MediaPlayerTest project, the tests run automatically when building the 
-Visual Studio solution (MediaPlayer.sln)
+All Unit tests are located in the MediaPlayerTest project, the tests run automatically when building the Visual Studio solution (MediaPlayer.sln)
 
 We strongly recommend building the VS solution instead of by project in order to test changes made to the different players. 
 
 ## Java Code
-The java code provides [examples](src/main/java/org/datavyu/plugins/ffmpeg/examples) on how to interface with the 
-movie stream interface; especially on how to playback image frames and audio frames 
-through separate threads.
+The java code provides [examples](src/main/java/org/datavyu/plugins/ffmpeg/examples) on how to interface with the movie stream interface; especially on how to playback image frames and audio frames through separate threads.
+
+## Debug
+To debug the the native players from java, you will have to use to following maven command to build the native side with the `Debug` configuration:
+```
+    mvn -Pwin64-debug -Ddebug=true clean compile
+```
+The command will generate a dll and a pdb file in your root directory, set a breakpoint in your favorite IDE and run the debuger, once the program stops at the breakpoint, you will have to grab the Process ID of your java program by typing in the command prompt the following command:
+```
+    jps
+```
+Find the name of your java program and its PID that you will have to attach to the Visual Studio Debugger by openning Visual Studio and going to DEBUG->attach to process and you look for your PID.
+
+Once the Visual Studio debugger is running you set up a breakpoint in your c++ code and resume the debugger in your Java IDE.
     
 ## Deployment
 To build process we use maven. Dependencies are described in a pom file. The package is build with
@@ -109,7 +122,7 @@ and deployed with
     mvn -U -Pwin64-release clean deploy
 ```
     
-Emergency deployment **(not recommended):** If tests are broken you can exclude them from the deployment, through the command. **Note that these will not exluds native side tests**
+Emergency deployment **(not recommended)**: If tests are broken you can exclude them from the deployment, through the command. **Note that these will not exluds native side tests**
 ```
     mvn -U -Pwin64-release Dmaven.test.skip=true clean deploy
 ```
